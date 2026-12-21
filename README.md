@@ -31,7 +31,7 @@ repositories {
 }
 
 dependencies {
-  implementation("app.parkr:alpr:0.5.1")
+  implementation("app.parkr:alpr:0.5.2")
 }
 ```
 
