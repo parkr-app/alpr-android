@@ -3,6 +3,8 @@ plugins {
   id("org.jetbrains.kotlin.android")
 }
 
+val alprInternal = (System.getenv("ALPR_INTERNAL") ?: findProperty("alprInternal")?.toString()) in listOf("1", "true")
+
 android {
   namespace = "app.parkr.alpr.example"
   compileSdk = 36
@@ -13,6 +15,11 @@ android {
     targetSdk = 36
     versionCode = 1
     versionName = "1.0"
+  }
+
+  if (alprInternal) {
+    buildFeatures.resValues = true
+    defaultConfig.resValue("bool", "alpr_internal", "true")
   }
 
   compileOptions {
